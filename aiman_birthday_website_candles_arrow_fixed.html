@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>میری پیاری بہن کے لیے ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Poppins:wght@400;600;700;800&display=swap');
+:root{--pink:#ff5b91;--red:#e51f55;--deep:#210816;--cream:#fff0f5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(circle at 50% 15%,#702044 0,#351027 42%,#160611 100%);font-family:'Poppins','Noto Nastaliq Urdu',sans-serif;overflow-x:hidden}
+.screen{display:none;min-height:100vh;padding:24px 16px 34px;align-items:center;justify-content:center;flex-direction:column;text-align:center;position:relative;overflow:hidden}
+.screen.active{display:flex}
+h1,h2,p{margin:10px 0}
+h1{font-size:clamp(2.4rem,9vw,5.7rem);line-height:1.2}
+h2{font-size:clamp(1.6rem,6vw,3rem)}
+.urdu{font-family:'Noto Nastaliq Urdu',serif;line-height:2.1}
+button{border:0;border-radius:999px;padding:13px 28px;background:linear-gradient(135deg,#ff8bb2,#e51f55);color:white;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 8px 25px #ff397655;margin:12px}
+button:disabled{opacity:.45;cursor:not-allowed}
+input{padding:13px 16px;border-radius:14px;border:2px solid #ff8bb2;background:#fff;color:#341126;text-align:center;font-size:1.2rem;width:180px}
+.hint{color:#ffd6e4;font-size:.92rem}
+.glow{ text-shadow:0 0 12px #ff78a7,0 0 28px #ff347b,0 0 55px #ff1b69}
+.pulse{animation:pulse 1.7s infinite}
+@keyframes pulse{50%{transform:scale(1.13);filter:drop-shadow(0 0 22px #ff8ab7)}}
+.pop{animation:popIn 1.1s cubic-bezier(.16,1.4,.4,1) both}
+@keyframes popIn{0%{opacity:0;transform:scale(.15) rotate(-16deg);filter:blur(10px)}65%{opacity:1;transform:scale(1.16) rotate(3deg);filter:blur(0)}100%{transform:scale(1)}}
+.float{animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px)}}
+.heart{color:#ff477e;font-size:clamp(100px,26vw,190px);filter:drop-shadow(0 0 20px #ff347b)}
+/* Step 2: bow, arrow and target heart */
+.bow-area{width:min(92vw,650px);height:330px;position:relative;margin:20px auto}
+.target-heart{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:100px;color:#ff477e;text-shadow:0 0 24px #ff337b;animation:targetBeat 1.3s infinite}
+@keyframes targetBeat{50%{transform:translateX(-50%) scale(1.12)}}
+.bow{position:absolute;right:7%;top:115px;width:95px;height:145px;border-right:8px solid #ffcfdf;border-radius:0 100% 100% 0;filter:drop-shadow(0 0 10px #ff80ac)}
+.bow:before,.bow:after{content:"";position:absolute;right:-8px;width:88px;height:2px;background:#ffe5ef;transform-origin:right center}
+.bow:before{top:0;transform:rotate(34deg)}.bow:after{bottom:0;transform:rotate(-34deg)}
+.arrow{position:absolute;right:calc(7% + 38px);top:180px;width:180px;height:5px;background:#ffd7e5;transform-origin:right center;cursor:grab;touch-action:none;z-index:3;filter:drop-shadow(0 0 6px #ff6c9e)}
+.arrow:before{content:"";position:absolute;left:-1px;top:-7px;border-right:22px solid #ff80a9;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.arrow:after{content:"";position:absolute;right:0;top:-7px;width:23px;height:18px;border-right:3px solid #fff0f5;border-radius:50%}
+.arrow.shoot{animation:shoot 1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes shoot{0%{transform:translate(var(--drag-x,0px),var(--drag-y,0px))}100%{transform:translate(var(--hit-x,0px),var(--hit-y,0px));opacity:0}}
+.impact{animation:impact .35s ease}
+@keyframes impact{50%{transform:translateX(-50%) scale(1.5) rotate(15deg)}}
+.fall{animation:heartFall 1.2s ease-in forwards}
+@keyframes heartFall{to{top:270px;transform:translateX(-50%) rotate(35deg) scale(.65);opacity:0}}
+/* Tree */
+.tree-wrap{height:360px;width:min(90vw,460px);position:relative;margin:10px auto 0}
+.trunk{position:absolute;bottom:0;left:50%;width:22px;height:0;background:linear-gradient(90deg,#8a4a36,#d28b59);border-radius:12px;transform:translateX(-50%);animation:growTrunk 2.3s ease-out forwards}
+@keyframes growTrunk{to{height:245px}}
+.branch{position:absolute;bottom:145px;left:50%;width:130px;height:12px;background:#b8784e;border-radius:10px;transform-origin:left;opacity:0;animation:branchGrow 1s 1.6s forwards}
+.branch.b1{transform:rotate(-35deg)}.branch.b2{transform:rotate(35deg);width:120px}
+@keyframes branchGrow{to{opacity:1}}
+.tree-heart{position:absolute;font-size:32px;opacity:0;animation:heartBloom .7s forwards}
+@keyframes heartBloom{from{transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.tree-copy{max-width:650px;margin:10px auto}
+.balloons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:25px 0}
+.balloon{width:70px;height:95px;border-radius:50% 50% 45% 45%;position:relative;cursor:pointer;box-shadow:inset -9px -8px 12px #0002,0 0 18px #ff75a5aa;animation:float 2.5s infinite}
+.balloon:after{content:"";position:absolute;bottom:-27px;left:50%;height:28px;border-left:1px solid #ffdce8}
+.balloon:nth-child(1){background:#ff4d87}.balloon:nth-child(2){background:#ff9fbd;animation-delay:.3s}.balloon:nth-child(3){background:#b64c92;animation-delay:.6s}.balloon:nth-child(4){background:#ff315d;animation-delay:.9s}.balloon:nth-child(5){background:#d77cff;animation-delay:1.2s}
+.dua-box{min-height:95px;max-width:650px;padding:15px 20px;border:1px solid #ff9dbb;border-radius:20px;background:#ffffff12;margin:10px auto}
+.cake-area{width:min(90vw,430px);height:360px;position:relative;margin:15px auto}
+.plate{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:90%;height:22px;border-radius:50%;background:linear-gradient(#fff,#d9b5c4);box-shadow:0 8px 20px #0005}
+.cake-layer{position:absolute;left:50%;transform:translateX(-50%);height:65px;border-radius:12px 12px 18px 18px;background:linear-gradient(#ffb3c9 0 22%,#9d315b 23% 100%);box-shadow:inset 0 -8px #74203f,0 8px 15px #0004;opacity:0}
+.layer1{bottom:30px;width:78%;animation:drop .7s .2s forwards}.layer2{bottom:90px;width:62%;animation:drop .7s 1.1s forwards}
+.layer3{bottom:150px;width:46%;animation:drop .7s 2.1s forwards}
+@keyframes drop{0%{opacity:0;transform:translate(-50%,-300px) rotate(-12deg)}70%{opacity:1;transform:translate(-50%,10px) rotate(3deg)}100%{opacity:1;transform:translate(-50%,0) rotate(0)}}
+.chocolate{position:absolute;bottom:208px;left:50%;width:48%;height:25px;transform:translateX(-50%);background:#4b1930;border-radius:50% 50% 35% 35%;opacity:0;animation:choc .6s 2.9s forwards}
+@keyframes choc{from{opacity:0;transform:translate(-50%,-120px)}to{opacity:1;transform:translate(-50%,0)}}
+.candle{position:absolute;bottom:215px;width:13px;height:50px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 7px,#ff5b91 7px 13px);z-index:4;opacity:0;animation:candleDrop .5s 3.7s forwards}
+.candle:nth-of-type(7){left:calc(50% - 13px);border-radius:5px 2px 2px 5px}.candle:nth-of-type(8){left:50%;border-radius:2px 5px 5px 2px}
+@keyframes candleDrop{from{opacity:0;transform:translateY(-160px)}to{opacity:1;transform:translateY(0)}}
+.flame{position:absolute;top:-17px;left:1px;width:10px;height:16px;border-radius:60% 40% 60% 40%;background:#ffdf66;box-shadow:0 0 15px #ffdb55;animation:flicker .3s infinite alternate}
+@keyframes flicker{to{transform:scale(.8) rotate(8deg)}}
+.candle.off .flame{display:none}.candle.off{filter:grayscale(.5)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.confetti i{position:absolute;top:-20px;width:9px;height:15px;background:hsl(var(--h),90%,65%);animation:confettiFall 2.8s linear forwards}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(720deg)}}
+.final-card{max-width:750px;padding:26px;border:1px solid #ff8eae;border-radius:26px;background:#ffffff12;box-shadow:0 0 40px #ff3b7b30}
+@media(max-width:480px){.bow-area{height:290px}.arrow{width:145px;top:180px}.target-heart{font-size:82px}.tree-wrap{height:310px}.cake-area{height:330px}}
+</style>
+</head>
+<body>
+<section class="screen active" id="s1">
+  <div class="heart pulse">♥</div>
+  <h1 class="glow">ایک خاص سرپرائز ❤️</h1>
+  <p class="urdu">میری پیاری بہن کے لیے</p>
+  <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="Password">
+  <button onclick="unlock()">Unlock ❤️</button>
+  <p class="hint" id="pinmsg">پاس ورڈ درج کریں</p>
+</section>
+
+<section class="screen" id="s2">
+  <h2 class="urdu">دل تک تیر پہنچاؤ ❤️</h2>
+  <p class="urdu hint">تیر کو انگلی سے کھینچ کر چھوڑیں، یا نیچے بٹن دبائیں</p>
+  <div class="bow-area" id="bowArea">
+    <div class="target-heart" id="target">♥</div>
+    <div class="bow"></div>
+    <div class="arrow" id="arrow" aria-label="تیر"></div>
+  </div>
+  <button id="shootBtn" onclick="shootArrow()">تیر چلائیں 🏹</button>
+  <p class="hint" id="arrowHint">دل کو نشانہ بنائیں</p>
+</section>
+
+<section class="screen" id="s3">
+  <div class="heart pop" style="font-size:clamp(130px,35vw,230px)">❤️</div>
+  <h1 class="glow pop urdu" style="animation-delay:.6s">Happy Birthday بہن</h1>
+  <p class="urdu pop" style="font-size:1.25rem;animation-delay:1.1s">اللہ تمہاری زندگی خوشیوں، محبت اور کامیابیوں سے بھر دے ✨</p>
+  <button onclick="go(4)">اگلا مرحلہ →</button>
+</section>
+
+<section class="screen" id="s4">
+  <h2 class="urdu">تمہاری خوشیوں کا درخت 🌳</h2>
+  <div class="tree-wrap" id="tree">
+    <div class="trunk"></div><div class="branch b1"></div><div class="branch b2"></div>
+  </div>
+  <div class="tree-copy">
+    <h2 class="glow">Happy Birthday</h2>
+    <p class="urdu">میری پیاری بہن! تم اس درخت کے پھولوں کی طرح ہمیشہ مسکراتی رہو۔ اللہ تمہارے نصیب میں بے شمار خوشیاں، سکون اور کامیابیاں لکھے۔ آمین ❤️</p>
+  </div>
+  <button onclick="go(5)">اگلا مرحلہ →</button>
+</section>
+
+<section class="screen" id="s5">
+  <h2 class="urdu">تمہارے لیے خوشیوں کے غبارے 🎈</h2>
+  <p class="urdu">ہر غبارے کو چھوؤ اور ایک پیاری دعا حاصل کرو</p>
+  <div class="balloons">
+    <div class="balloon" onclick="showDua(0)"></div><div class="balloon" onclick="showDua(1)"></div>
+    <div class="balloon" onclick="showDua(2)"></div><div class="balloon" onclick="showDua(3)"></div>
+    <div class="balloon" onclick="showDua(4)"></div>
+  </div>
+  <div class="dua-box urdu" id="dua">کسی غبارے پر کلک کرو ❤️</div>
+  <button onclick="go(6)">اگلا مرحلہ →</button>
+</section>
+
+<section class="screen" id="s6">
+  <h2 class="urdu">اب سالگرہ کا کیک بناتے ہیں 🎂</h2>
+  <p class="urdu hint">کیک تیار ہونے کے بعد ہر کینڈل پر کلک کر کے بجھاؤ</p>
+  <div class="cake-area">
+    <div class="plate"></div><div class="cake-layer layer1"></div><div class="cake-layer layer2"></div>
+    <div class="cake-layer layer3"></div><div class="chocolate"></div>
+    <div class="candle" onclick="extinguish(this)" aria-label="پہلی کینڈل"><div class="flame"></div></div>
+    <div class="candle" onclick="extinguish(this)" aria-label="دوسری کینڈل"><div class="flame"></div></div>
+  </div>
+  <p class="urdu" id="candleMsg">دونوں کینڈلز بجھاؤ اور اپنی خواہش مانگو ✨</p>
+  <button id="cakeNext" onclick="go(7)" disabled>آخری پیغام →</button>
+</section>
+
+<section class="screen" id="s7">
+  <div class="final-card">
+    <div class="heart pulse" style="font-size:90px">❤️</div>
+    <h1 class="glow urdu">میری پیاری بہن کے نام</h1>
+    <p class="urdu">میری پیاری بہن! تم میری زندگی کی بہت قیمتی خوشی ہو۔ تمہاری ہنسی ہمیشہ یونہی قائم رہے اور تمہارے چہرے پر کبھی اداسی نہ آئے۔ اللہ تمہیں صحت، لمبی عمر، عزت، کامیابی اور ڈھیروں خوشیاں عطا فرمائے۔ تمہارے ہر اچھے خواب کو حقیقت بنائے اور ہر قدم پر اپنی رحمتوں کے سائے میں رکھے۔</p>
+    <h2 class="urdu">تمہارا بڑا بھائی ❤️</h2>
+    <h2 class="glow">Happy Birthday! 🎂</h2>
+  </div>
+</section>
+<div class="confetti" id="confetti"></div>
+<script>
+let current=1,dragging=false,startX=0,startY=0,arrowDone=false;
+function go(n){document.getElementById('s'+current).classList.remove('active');current=n;document.getElementById('s'+n).classList.add('active');if(n===4)growHearts();if(n===6){document.getElementById('cakeNext').disabled=true;}}
+function unlock(){if(document.getElementById('pin').value==='2026'){go(2)}else{document.getElementById('pinmsg').textContent='پاس ورڈ درست نہیں، دوبارہ کوشش کریں';}}
+const arrow=document.getElementById('arrow'),area=document.getElementById('bowArea');
+arrow.addEventListener('pointerdown',e=>{if(arrowDone)return;dragging=true;startX=e.clientX;startY=e.clientY;arrow.setPointerCapture(e.pointerId);arrow.style.cursor='grabbing'});
+arrow.addEventListener('pointermove',e=>{if(!dragging)return;let dx=Math.max(-70,Math.min(35,e.clientX-startX));let dy=Math.max(-55,Math.min(55,e.clientY-startY));arrow.style.transform=`translate(${dx}px,${dy}px)`});
+arrow.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;arrow.style.cursor='grab';shootArrow()});
+function shootArrow(){
+  if(arrowDone)return;
+  arrowDone=true;
+  document.getElementById('shootBtn').disabled=true;
+  const heart=document.getElementById('target');
+  const a=arrow.getBoundingClientRect(), h=heart.getBoundingClientRect();
+  const tipX=a.left, tipY=a.top+a.height/2;
+  const hitX=(h.left+h.width/2)-tipX, hitY=(h.top+h.height/2)-tipY;
+  arrow.style.setProperty('--hit-x',hitX+'px');
+  arrow.style.setProperty('--hit-y',hitY+'px');
+  arrow.classList.add('shoot');
+  document.getElementById('arrowHint').textContent='تیر دل کو جا لگا! ❤️';
+  setTimeout(()=>{heart.classList.add('impact');setTimeout(()=>heart.classList.add('fall'),350);},850);
+  setTimeout(()=>go(3),2100);
+}
+const duas=['اللہ تمہیں ہمیشہ ہنستا مسکراتا رکھے۔ آمین ❤️','تمہاری زندگی محبت اور سکون سے بھری رہے۔ آمین 🌸','اللہ تمہارے ہر جائز خواب کو پورا کرے۔ آمین ✨','تمہیں صحت، عزت اور کامیابی نصیب ہو۔ آمین 💖','ہر آنے والا دن تمہارے لیے پہلے سے زیادہ خوبصورت ہو۔ آمین 🎀'];
+function showDua(i){document.getElementById('dua').textContent=duas[i];document.getElementById('dua').classList.remove('pop');void document.getElementById('dua').offsetWidth;document.getElementById('dua').classList.add('pop');}
+function growHearts(){let tree=document.getElementById('tree');if(tree.dataset.done)return;tree.dataset.done='1';let spots=[['28%','40%'],['62%','33%'],['17%','58%'],['72%','56%'],['42%','20%'],['54%','65%'],['34%','70%'],['67%','18%'],['10%','42%'],['82%','40%']];spots.forEach((p,i)=>{let h=document.createElement('span');h.className='tree-heart';h.textContent='❤️';h.style.left=p[0];h.style.top=p[1];h.style.animationDelay=(2.2+i*.18)+'s';tree.appendChild(h);});}
+function extinguish(el){if(el.classList.contains('off'))return;el.classList.add('off');if(document.querySelectorAll('.candle:not(.off)').length===0){document.getElementById('candleMsg').textContent='واہ! تمہاری ساری کینڈلز بجھ گئیں۔ بہت ساری خوشیاں! 🎉';document.getElementById('cakeNext').disabled=false;burst();}}
+function burst(){let c=document.getElementById('confetti');for(let i=0;i<100;i++){let p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.setProperty('--h',Math.floor(Math.random()*360));p.style.animationDelay=Math.random()*.8+'s';c.appendChild(p);setTimeout(()=>p.remove(),3500);}}
+</script>
+</body>
+</html>
